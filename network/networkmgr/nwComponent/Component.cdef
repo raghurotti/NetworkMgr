@@ -1,0 +1,21 @@
+//--------------------------------------------------------- 
+// NETWORK MANAGER 
+//---------------------------------------------------------
+
+bundles:
+{
+    file:
+    {
+        [x] $LE_BIN_DIR/networkmgr /bin/network
+
+    }
+}
+
+provides:
+{
+    api:
+    {
+        network = ${LEGATO_MM_API}/network.api
+        network_SLI = ${LEGATO_MM_API}/network_SLI.api
+    }
+}

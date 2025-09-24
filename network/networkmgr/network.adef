@@ -1,0 +1,41 @@
+//--------------------------------------------------------- 
+// NETWORK MANAGER 
+//---------------------------------------------------------
+
+sandboxed: false
+start: auto
+
+components:
+{
+	nwComponent
+}
+
+processes:
+{
+    run:
+    {
+      network = (network)
+    }
+    envVars:
+    {
+        LE_LOG_LEVEL = DEBUG
+    }
+}
+
+extern:
+{
+    provides:
+    {
+        network = ${LEGATO_MM_API}/network.api
+        network_SLI = ${LEGATO_MM_API}/network_SLI.api
+    }
+   
+}
+ 
+capabilities:
+{ 
+      CAP_MAC_OVERRIDE
+      CAP_DAC_OVERRIDE
+      CAP_CHOWN
+}
+
